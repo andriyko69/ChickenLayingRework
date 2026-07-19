@@ -1,6 +1,6 @@
 package io.github.andriyko69.chickenlayingrework.mixin.chicken;
 
-import io.github.andriyko69.chickenlayingrework.ChickenLayingReworkData;
+import io.github.andriyko69.chickenlayingrework.variant.entity.chicken.ChickenVariantAccess;
 import io.github.andriyko69.chickenlayingrework.variant.entity.chicken.Variant;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -22,9 +22,9 @@ public abstract class ChickenEggLayRedirectMixin {
     )
     private ItemEntity clrw_redirectEggDrop(Chicken self, ItemLike itemLike) {
         if (!self.level().isClientSide) {
-            int cur = self.getEntityData().get(ChickenLayingReworkData.CHICKEN_VARIANT);
-            if (cur != Variant.READY.getId()) {
-                self.getEntityData().set(ChickenLayingReworkData.CHICKEN_VARIANT, Variant.READY.getId());
+            ChickenVariantAccess variantAccess = (ChickenVariantAccess) self;
+            if (variantAccess.clrw$getVariant() != Variant.READY) {
+                variantAccess.clrw$setVariant(Variant.READY);
             }
         }
         return null;
@@ -40,7 +40,7 @@ public abstract class ChickenEggLayRedirectMixin {
     private void clrw_redirectEggSound(Chicken self, net.minecraft.sounds.SoundEvent sound, float volume, float pitch) {
         if (!self.level().isClientSide
                 && sound == net.minecraft.sounds.SoundEvents.CHICKEN_EGG
-                && self.getEntityData().get(ChickenLayingReworkData.CHICKEN_VARIANT) == Variant.READY.getId()) {
+                && ((ChickenVariantAccess) self).clrw$getVariant() == Variant.READY) {
             return;
         }
         self.playSound(sound, volume, pitch);
@@ -51,7 +51,7 @@ public abstract class ChickenEggLayRedirectMixin {
         Chicken self = (Chicken) (Object) this;
         if (self.level().isClientSide) return;
 
-        if (self.getEntityData().get(ChickenLayingReworkData.CHICKEN_VARIANT) == Variant.READY.getId()) {
+        if (((ChickenVariantAccess) self).clrw$getVariant() == Variant.READY) {
             self.eggTime = 1;
         }
     }

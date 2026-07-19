@@ -4,6 +4,7 @@
   "package": "io.github.andriyko69.chickenlayingrework.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "chicken.ChickenVariantMixin",
     "chicken.ChickenVariantSyncedDataMixin",
     "chicken.ChickenEggInteractMixin",
     "chicken.ChickenEggLayRedirectMixin"
