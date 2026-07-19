@@ -8,7 +8,7 @@ import java.util.function.IntFunction;
 
 public enum Variant implements StringRepresentable {
     DEFAULT(0, "default"), READY(1, "ready");
-    private static final IntFunction<Variant> BY_ID = ByIdMap.continuous(Variant::getId, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
+    private static final IntFunction<Variant> BY_ID = ByIdMap.continuous(Variant::getId, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     private final int id;
     private final String name;
 
